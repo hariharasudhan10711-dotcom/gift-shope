@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS GIFT SHOP | Make Every Moment Special</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f0faff;
+    color: #183b56;
+    overflow-x: hidden;
+}
+
+header {
+    background: linear-gradient(90deg, #56c8f5, #a5e8ff);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px #0001;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #075985;
+}
+
+nav a {
+    text-decoration: none;
+    color: #075985;
+    margin-left: 20px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #b8edff, #65cdf6, #e6faff);
+    padding: 50px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 70px);
+    color: #075985;
+    animation: fadeIn 1.5s;
+}
+
+.hero p {
+    font-size: 22px;
+    margin: 20px;
+}
+
+.hero .emoji {
+    font-size: 75px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.btn {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin: 8px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #075985;
+    transform: translateY(-5px) scale(1.04);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.title {
+    text-align: center;
+    font-size: 35px;
+    color: #0369a1;
+    margin-bottom: 35px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 18px;
+}
+
+.category {
+    background: white;
+    padding: 22px 10px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 18px #0284c722;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category:hover {
+    transform: translateY(-8px);
+    background: #d9f5ff;
+}
+
+.category span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 25px;
+    padding: 15px;
+    border: 2px solid #7dd3fc;
+    border-radius: 30px;
+    outline: none;
+    font-size: 16px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0284c722;
+    transition: .3s;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+}
+
+.product img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product:hover img {
+    transform: scale(1.07);
+}
+
+.product h3 {
+    margin: 15px 5px 8px;
+}
+
+.price {
+    color: #0284c7;
+    font-size: 22px;
+    font-weight: 900;
+    margin: 10px;
+}
+
+.cart-box {
+    background: #dff6ff;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid #a5dff5;
+}
+
+.cart-item button {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.cart-total {
+    text-align: right;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.about {
+    background: linear-gradient(120deg,#d8f5ff,#a5e8ff);
+    text-align: center;
+    border-radius: 30px;
+    line-height: 1.9;
+    font-size: 18px;
+}
+
+.contact {
+    text-align: center;
+    background: #e0f6ff;
+    border-radius: 30px;
+}
+
+.contact h3 {
+    font-size: 27px;
+    margin: 15px;
+}
+
+input, textarea {
+    padding: 13px;
+    width: 100%;
+    max-width: 450px;
+    margin: 8px;
+    border: 1px solid #7dd3fc;
+    border-radius: 10px;
+}
+
+footer {
+    background: #075985;
+    color: white;
+    padding: 35px 15px;
+    text-align: center;
+    line-height: 2;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.creator {
+    color: #a5e8ff;
+    font-size: 20px;
+    font-weight: bold;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px white; }
+    to { text-shadow: 0 0 20px #7dd3fc; }
+}
+
+.floating {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+}
+
+.heart {
+    position: absolute;
+    animation: rise 5s linear infinite;
+    opacity: .5;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-100vh); opacity: 1; }
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎁 RS GIFT SHOP</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#cart">Cart 🛒</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div>
+        <div class="emoji">🎁💝🎀</div>
+        <h1>RS GIFT SHOP</h1>
+        <p>Make Every Moment Special! ❤️</p>
+        <a href="#products" class="btn">Explore Gifts</a>
+        <a href="#categories" class="btn">Shop Now</a>
+    </div>
+</div>
+
+<section id="categories">
+    <h2 class="title">🎀 Gift Categories</h2>
+    <div class="categories" id="categoryList"></div>
+</section>
+
+<section id="products">
+    <h2 class="title">🛍️ Our Special Gifts</h2>
+
+    <input class="search" id="search"
+    placeholder="🔍 Search your favourite gift..."
+    oninput="displayProducts()">
+
+    <div class="products" id="productList"></div>
+</section>
+
+<section id="cart">
+    <h2 class="title">🛒 Shopping Cart</h2>
+    <div class="cart-box">
+        <div id="cartItems">Your cart is empty 🎁</div>
+        <div class="cart-total" id="total">Total: ₹0</div>
+        <button class="btn" onclick="checkout()">Order on WhatsApp</button>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="title">💙 About Us</h2>
+    <div class="about">
+        Welcome to RS GIFT SHOP! We make every celebration memorable
+        with beautiful, creative and affordable gifts.
+        Find the perfect gift for your loved ones and make every moment special.
+        🎁💝
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="title">📞 Contact Us</h2>
+    <div class="contact">
+        <h3>🎁 RS GIFT SHOP</h3>
+        <p>Contact Number: 6369722661</p>
+
+        <a href="tel:6369722661" class="btn">Call Now</a>
+
+        <a href="https://wa.me/916369722661"
+        class="btn">WhatsApp Chat</a>
+
+        <h3>Send Us A Message</h3>
+
+        <form onsubmit="sendMessage(event)">
+            <input id="customerName" placeholder="Your Name" required>
+            <input id="customerPhone" placeholder="Phone Number" required>
+            <textarea id="customerMessage"
+            placeholder="Your Message" required></textarea>
+            <br>
+            <button class="btn" type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h2>🎁 RS GIFT SHOP</h2>
+    <p>Make Every Moment Special!</p>
+
+    <p>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+    </p>
+
+    <p>Privacy Policy | Terms & Conditions</p>
+
+    <p class="creator">
+        ✨ Website Creators: Sathish / Harry ✨
+    </p>
+
+    <p>© 2026 RS GIFT SHOP. All Rights Reserved.</p>
+</footer>
+
+<a href="https://wa.me/916369722661" class="btn floating">
+    💬 Chat
+</a>
+
+<script>
+
+const categories = [
+["🎂","Birthday Gifts"],
+["💍","Anniversary Gifts"],
+["❤️","Couple Gifts"],
+["🧸","Teddy Bears"],
+["🍫","Chocolates"],
+["💐","Flowers & Bouquets"],
+["🖼️","Photo Frames"],
+["🎨","Customized Gifts"],
+["🎁","Surprise Gift Boxes"],
+["💒","Wedding Gifts"],
+["💝","Valentine's Day Gifts"],
+["🧒","Kids' Gifts"],
+["⌚","Watches"],
+["🌸","Perfumes"],
+["🐻","Soft Toys"],
+["🔑","Keychains"],
+["💌","Greeting Cards"],
+["☕","Personalized Mugs"]
+];
+
+const products = [
+["Teddy Bear",299,"🧸"],
+["Rose Bouquet",399,"💐"],
+["Chocolate Gift Box",499,"🍫"],
+["Couple Photo Frame",349,"🖼️"],
+["Customized Mug",199,"☕"],
+["Love Gift Box",799,"💝"],
+["Birthday Surprise Box",999,"🎁"],
+["Heart Pillow",299,"❤️"],
+["Personalized Keychain",149,"🔑"],
+["Premium Watch Gift Box",1299,"⌚"],
+["Perfume Gift Set",699,"🌸"],
+["Anniversary Gift Hamper",1499,"💍"],
+["Wedding Gift Box",1999,"🎀"],
+["Premium Teddy Bear",899,"🐻"],
+["Customized Photo Lamp",599,"💡"]
+];
+
+let cart = [];
+
+function displayCategories() {
+    document.getElementById("categoryList").innerHTML =
+    categories.map(c => `
+        <div class="category" onclick="filterCategory('${c[1]}')">
+            <span>${c[0]}</span>
+            <b>${c[1]}</b>
+        </div>
+    `).join("");
+}
+
+function displayProducts() {
+    let search = document.getElementById("search").value.toLowerCase();
+
+    let filtered = products.filter(p =>
+        p[0].toLowerCase().includes(search)
+    );
+
+    document.getElementById("productList").innerHTML =
+    filtered.map(p => `
+        <div class="product">
+            <div style="font-size:75px;padding:25px;background:#e0f6ff">
+                ${p[2]}
+            </div>
+            <h3>${p[0]}</h3>
+            <div class="price">₹${p[1]}</div>
+            <button class="btn" onclick="addToCart('${p[0]}')">
+                Add to Cart 🛒
+            </button>
+        </div>
+    `).join("");
+}
+
+function filterCategory(category) {
+    document.getElementById("search").value = "";
+    document.getElementById("products").scrollIntoView();
+    alert("Explore our " + category + " collection!");
+}
+
+function addToCart(name) {
+    let product = products.find(p => p[0] === name);
+    let existing = cart.find(p => p[0] === name);
+
+    if(existing) {
+        existing[2]++;
+    } else {
+        cart.push([product[0],product[1],1]);
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    let html = "";
+    let total = 0;
+
+    cart.forEach((p,i) => {
+        total += p[1] * p[2];
+
+        html += `
+        <div class="cart-item">
+            <span>${p[0]} - ₹${p[1]}</span>
+            <div>
+                <button onclick="changeQty(${i},-1)">−</button>
+                ${p[2]}
+                <button onclick="changeQty(${i},1)">+</button>
+                <button onclick="removeItem(${i})">❌</button>
+            </div>
+        </div>`;
+    });
+
+    document.getElementById("cartItems").innerHTML =
+        html || "Your cart is empty 🎁";
+
+    document.getElementById("total").innerText =
+        "Total: ₹" + total;
+}
+
+function changeQty(i,n) {
+    cart[i][2] += n;
+    if(cart[i][2] <= 0) cart.splice(i,1);
+    updateCart();
+}
+
+function removeItem(i) {
+    cart.splice(i,1);
+    updateCart();
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert("Please add products to your cart!");
+        return;
+    }
+
+    let message = "Hello RS GIFT SHOP! I want to order:\n\n";
+    let total = 0;
+
+    cart.forEach(p => {
+        message += `${p[0]} x ${p[2]} = ₹${p[1]*p[2]}\n`;
+        total += p[1]*p[2];
+    });
+
+    message += `\nTotal: ₹${total}`;
+    message += "\nPlease share the order details.";
+
+    window.open(
+        "https://wa.me/916369722661?text=" +
+        encodeURIComponent(message),
+        "_blank"
+    );
+}
+
+function sendMessage(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("customerName").value;
+    let phone = document.getElementById("customerPhone").value;
+    let message = document.getElementById("customerMessage").value;
+
+    let text = `Hello RS GIFT SHOP!\nName: ${name}\nPhone: ${phone}\nMessage: ${message}`;
+
+    window.open(
+        "https://wa.me/916369722661?text=" +
+        encodeURIComponent(text),
+        "_blank"
+    );
+}
+
+// Floating heart animation
+
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "💙" : "✨";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),5000);
+},700);
+
+displayCategories();
+displayProducts();
+
+</script>
+
+</body>
+</html>
